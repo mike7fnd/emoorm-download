@@ -1,0 +1,521 @@
+/* ============================================================
+   EMOORM — App Store–Style Download Page
+   Designed to mirror Apple App Store aesthetics
+   ============================================================ */
+
+/* ---------- RESET & BASE ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #1d1d1f;
+  background-color: #ffffff;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- UTILITIES ---------- */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  color: #1d1d1f;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- APP HEADER ---------- */
+.app-header {
+  padding: 48px 0 32px;
+  animation: fadeInUp 0.7s ease-out both;
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.app-header__icon {
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.app-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.app-header__name {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #1d1d1f;
+}
+
+.app-header__subtitle {
+  font-size: 0.9375rem;
+  color: #6e6e73;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+/* ---------- BUTTON ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn--download {
+  background-color: #007aff;
+  color: #fff;
+  font-size: 0.9375rem;
+  padding: 10px 28px;
+  border-radius: 980px; /* Apple pill shape */
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+}
+
+.btn--download:hover {
+  background-color: #0066d6;
+  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.35);
+  transform: scale(1.03);
+}
+
+.btn--download:active {
+  background-color: #0055b3;
+  transform: scale(0.97);
+  box-shadow: 0 1px 4px rgba(0, 122, 255, 0.2);
+}
+
+.btn--download:focus-visible {
+  outline: 3px solid rgba(0, 122, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.btn__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn--sm {
+  font-size: 0.8125rem;
+  padding: 7px 20px;
+}
+
+/* ---------- METADATA ROW ---------- */
+.meta-row {
+  padding: 24px 0;
+  border-top: 1px solid #e5e5ea;
+  border-bottom: 1px solid #e5e5ea;
+  animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+.meta-row__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+.meta-item__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8e8e93;
+}
+
+.meta-item__value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.star {
+  color: #ff9500;
+  font-size: 1em;
+}
+
+.meta-divider {
+  width: 1px;
+  height: 36px;
+  background-color: #e5e5ea;
+  flex-shrink: 0;
+}
+
+/* ---------- PREVIEW SECTION ---------- */
+.preview {
+  padding: 40px 0;
+}
+
+.preview__track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 max(24px, calc((100vw - 900px) / 2 + 24px));
+  scrollbar-width: none;    /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.preview__track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.preview__card {
+  flex-shrink: 0;
+  width: 270px;
+  scroll-snap-align: start;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.35s ease;
+  background: #f5f5f7;
+}
+
+.preview__card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.preview__card img {
+  width: 270px;
+  height: auto;
+  max-height: 585px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- ABOUT SECTION ---------- */
+.about {
+  padding: 40px 0;
+  border-top: 1px solid #e5e5ea;
+}
+
+.about__text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #424245;
+  max-width: 680px;
+}
+
+/* ---------- FEATURES SECTION ---------- */
+.features {
+  padding: 40px 0 60px;
+}
+
+.features__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.features__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #f5f5f7;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.features__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.features__icon-wrap {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #007aff;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.features__item-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1d1d1f;
+}
+
+.features__item-desc {
+  font-size: 0.875rem;
+  color: #6e6e73;
+  line-height: 1.5;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  border-top: 1px solid #e5e5ea;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.footer__text {
+  font-size: 0.8125rem;
+  color: #8e8e93;
+}
+
+/* ---------- STICKY BAR ---------- */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 10px 24px;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.sticky-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sticky-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sticky-bar__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sticky-bar__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.25;
+}
+
+.sticky-bar__text strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sticky-bar__text span {
+  font-size: 0.75rem;
+  color: #8e8e93;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 600px) {
+  .app-header {
+    padding: 32px 0 24px;
+  }
+
+  .app-header__inner {
+    gap: 16px;
+  }
+
+  .app-header__icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+  }
+
+  .app-header__name {
+    font-size: 1.5rem;
+  }
+
+  .app-header__subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .meta-item {
+    padding: 0 16px;
+  }
+
+  .meta-item__value {
+    font-size: 0.8125rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .preview__card {
+    width: 230px;
+  }
+
+  .preview__card img {
+    width: 230px;
+    height: 498px;
+  }
+
+  .preview__track {
+    gap: 12px;
+    padding: 0 24px;
+  }
+
+  .features__item {
+    padding: 16px;
+  }
+
+  .features__icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .features__icon-wrap svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Extra bottom padding for sticky bar */
+  .footer {
+    padding-bottom: 80px;
+  }
+}
+
+@media (min-width: 601px) {
+  .sticky-bar {
+    display: none; /* Only show sticky bar on mobile */
+  }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
